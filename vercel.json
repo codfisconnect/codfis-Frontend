@@ -5,6 +5,16 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/solutions.html",
+      "destination": "/software-development.html",
+      "permanent": true
+    },
+    {
+      "source": "/solutions",
+      "destination": "/software-development.html",
+      "permanent": true
     }
   ],
   "rewrites": [
