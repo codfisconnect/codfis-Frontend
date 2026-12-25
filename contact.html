@@ -105,7 +105,7 @@
   <header class="header">
     <div class="container nav-container">
       <a href="index.html" class="brand-logo">
-        <img src="images/Codfis-logo-latest.png" alt="Codfis Technologies">
+        <img src="images/Codfis-logo-dark.png" alt="Codfis Technologies">
       </a>
 
       <nav class="nav-links">
@@ -118,9 +118,6 @@
       </nav>
 
       <div class="nav-cta-group">
-        <button id="themeToggleBtn" class="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
-          <span class="theme-icon">🌙</span>
-        </button>
         <a href="https://wa.me/919884770747" target="_blank" rel="noopener" class="btn btn-primary btn-sm">💬 WhatsApp</a>
         <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
       </div>
@@ -136,7 +133,6 @@
     <a href="about.html">About</a>
     <a href="contact.html" class="active">Contact</a>
     <a href="https://wa.me/919884770747" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top: 1rem;">💬 Open WhatsApp</a>
-    <a href="admin.html" class="btn btn-secondary">Admin Login</a>
   </div>
 
   <main>
@@ -144,9 +140,9 @@
     <section class="page-hero">
       <div class="container" style="max-width: 860px;">
         <div class="section-tag">Direct Communication</div>
-        <h1>Let's discuss your next software milestone.</h1>
+        <h1>Contact Codfis Technologies, Chennai.</h1>
         <p style="font-size: 1.15rem; margin-top: 1.25rem; line-height: 1.6; color: var(--text-muted);">
-          Whether you want to commission custom software, explore test automation cohorts, or enquire about technology mentoring, WhatsApp is the fastest way to reach our engineering team.
+          Ask about a software project or a training course. WhatsApp is the fastest way to reach our team, or send the form below.
         </p>
       </div>
     </section>
@@ -190,9 +186,9 @@
           <div>
             <div class="card" style="padding: 2.25rem;">
               <div class="section-tag" style="margin-bottom: 0.5rem;">Secondary Option</div>
-              <h3 style="margin-bottom: 0.5rem;">Start a Software Project</h3>
+              <h3 id="formTitle" style="margin-bottom: 0.5rem;">Send an Enquiry</h3>
               <p style="font-size: 0.92rem; margin-bottom: 1.5rem; color: var(--text-muted);">
-                Prefer email or structured scope submission? Provide your requirements below and our team will get in touch within 24 hours.
+                Choose Training or Software Project below. Our team will get in touch within 24 hours.
               </p>
 
               <form id="projectForm">
@@ -205,7 +201,7 @@
                   </div>
 
                   <div class="form-group">
-                    <label class="form-label">Company / Organization</label>
+                    <label class="form-label" id="companyLabel">Company / Organization (optional)</label>
                     <input type="text" name="company" class="form-control" placeholder="e.g. Acme Tech">
                   </div>
                 </div>
@@ -224,34 +220,36 @@
 
                 <div class="form-grid-2">
                   <div class="form-group">
-                    <label class="form-label">Project Type <span class="required">*</span></label>
-                    <select name="projectType" class="form-select" required>
-                      <option value="Web Application">Custom Web Application</option>
-                      <option value="Workflow Automation">Workflow Automation / Tool</option>
-                      <option value="E-Commerce">E-Commerce & Billing Solutions</option>
-                      <option value="QA & Testing Suite">QA & Automated Test Suite</option>
-                      <option value="Legacy Modernization">Codebase Refactoring & Maintenance</option>
+                    <label class="form-label" for="enquiryType">Enquiry Type <span class="required">*</span></label>
+                    <select id="enquiryType" name="enquiryType" class="form-select" required>
+                      <option value="Training">Training Enquiry</option>
+                      <option value="Software Project">Software Project</option>
                     </select>
                   </div>
 
                   <div class="form-group">
-                    <label class="form-label">Budget Range</label>
-                    <select name="budgetRange" class="form-select">
-                      <option value="Flexible / Under Discussion">Flexible / Need Estimation</option>
-                      <option value="₹1,00,000 - ₹3,00,000">₹1,00,000 - ₹3,00,000</option>
-                      <option value="₹3,00,000 - ₹8,00,000">₹3,00,000 - ₹8,00,000</option>
-                      <option value="₹8,00,000+">₹8,00,000+</option>
-                    </select>
+                    <label class="form-label" id="interestLabel" for="interestSelect">Course <span class="required">*</span></label>
+                    <select id="interestSelect" name="projectType" class="form-select" required></select>
                   </div>
                 </div>
 
+                <div class="form-group" id="budgetGroup" style="display: none;">
+                  <label class="form-label" for="budgetSelect">Budget Range</label>
+                  <select id="budgetSelect" name="budgetRange" class="form-select">
+                    <option value="Flexible / Under Discussion">Flexible / Need Estimation</option>
+                    <option value="₹1,00,000 - ₹3,00,000">₹1,00,000 - ₹3,00,000</option>
+                    <option value="₹3,00,000 - ₹8,00,000">₹3,00,000 - ₹8,00,000</option>
+                    <option value="₹8,00,000+">₹8,00,000+</option>
+                  </select>
+                </div>
+
                 <div class="form-group">
-                  <label class="form-label">Project Requirements & Scope <span class="required">*</span></label>
-                  <textarea name="requirement" class="form-control" rows="4" placeholder="Briefly describe what you are building, the primary users, and key features required..." required></textarea>
+                  <label class="form-label" id="requirementLabel">Your Message <span class="required">*</span></label>
+                  <textarea name="requirement" class="form-control" rows="4" placeholder="Tell us what you need. For training, you can ask about fees, batch timing and course details." required></textarea>
                 </div>
 
                 <button type="submit" id="projectSubmitBtn" class="btn btn-primary btn-lg" style="width: 100%;">
-                  Submit Project Enquiry
+                  Send Enquiry
                 </button>
               </form>
             </div>
@@ -312,92 +310,138 @@
   <footer class="footer">
     <div class="container footer-compact-grid">
       <div class="footer-brand-side">
-        <a href="index.html" class="brand-logo" style="margin-bottom: 0.75rem;" aria-label="Codfis Technologies Home">
-          <img src="images/Codfis-logo-latest.png" alt="Codfis Technologies" class="logo-dark-theme" width="160" height="64">
-          <img src="images/Codfis-logo-dark.png" alt="Codfis Technologies" class="logo-light-theme" width="160" height="64">
+        <a href="index.html" class="brand-logo" aria-label="Codfis Technologies Home">
+          <img src="images/Codfis-logo-dark.png" alt="Codfis Technologies" width="160" height="64">
         </a>
-        <p class="footer-tagline">
-          Engineering custom software and training modern technology professionals in Chennai, India.
-        </p>
+        <p class="footer-tagline">Software development and software training in Chennai, India.</p>
       </div>
-
       <div class="footer-links-side">
         <div class="footer-link-group">
-          <h5>Services</h5>
+          <h5>Training</h5>
           <ul>
-            <li><a href="software-development.html">Software Development</a></li>
-            <li><a href="training.html">Software Training</a></li>
-            <li><a href="training-tracks.html">Browse Tracks</a></li>
+            <li><a href="syllabus-playwright.html">Playwright Automation</a></li>
+            <li><a href="syllabus-selenium.html">Selenium with Java</a></li>
+            <li><a href="syllabus-manual-testing.html">Manual Software Testing</a></li>
+            <li><a href="syllabus-full-stack.html">Full Stack Engineering</a></li>
+            <li><a href="training-tracks.html">All Training Tracks</a></li>
           </ul>
         </div>
-
         <div class="footer-link-group">
           <h5>Company</h5>
           <ul>
-            <li><a href="about.html">About Us</a></li>
+            <li><a href="software-development.html">Software Development</a></li>
+            <li><a href="about.html">About Codfis</a></li>
             <li><a href="careers.html">Careers</a></li>
             <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
           </ul>
         </div>
-
         <div class="footer-link-group">
-          <h5>Direct Contact</h5>
+          <h5>Contact</h5>
           <ul>
-            <li><a href="https://wa.me/919884770747" target="_blank" rel="noopener" class="text-accent">WhatsApp: +91 98847 70747</a></li>
+            <li><a href="tel:+919884770747">Call: +91 98847 70747</a></li>
+            <li><a href="https://wa.me/919884770747" target="_blank" rel="noopener">WhatsApp: +91 98847 70747</a></li>
             <li><a href="mailto:HR@codfis.com">HR@codfis.com</a></li>
+            <li>Royapettah, Chennai, India</li>
           </ul>
         </div>
       </div>
     </div>
-
     <div class="container footer-bottom">
-      <div>© 2026 Codfis Technologies. All rights reserved.</div>
-      <div>Software Development & Training</div>
+      <div>&copy; 2026 Codfis Technologies. All rights reserved.</div>
+      <div>Software Development &amp; Training &bull; Chennai, India</div>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
   <script>
-    // Project Form Submission with error/success handling
-    document.getElementById('projectForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const form = e.target;
-      const alertEl = document.getElementById('projectAlert');
+    // Enquiry form: Training or Software Project.
+    // Backend (/api/project-enquiries) requires name, email, projectType,
+    // requirement; budgetRange is optional. Training enquiries reuse the
+    // same accepted fields with projectType "Training: <course>".
+    (function () {
+      const typeSelect = document.getElementById('enquiryType');
+      const interestSelect = document.getElementById('interestSelect');
+      const interestLabel = document.getElementById('interestLabel');
+      const budgetGroup = document.getElementById('budgetGroup');
+      const budgetSelect = document.getElementById('budgetSelect');
+      const companyLabel = document.getElementById('companyLabel');
       const submitBtn = document.getElementById('projectSubmitBtn');
-
-      alertEl.className = 'alert';
-      alertEl.style.display = 'none';
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Submitting Project Details...';
-
-      const formData = new FormData(form);
-      const payload = Object.fromEntries(formData.entries());
-
-      try {
-        const res = await fetch('/api/project-enquiries', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-
-        if (data.success) {
-          alertEl.className = 'alert alert-success';
-          alertEl.innerHTML = `<strong>Enquiry Received!</strong> Reference ID: <code>${data.data.enquiryId}</code>. Our engineering team will review your scope and get in touch within 24 business hours.`;
-          alertEl.style.display = 'block';
-          form.reset();
-        } else {
-          throw new Error(data.error || 'Failed to submit enquiry');
-        }
-      } catch (err) {
-        alertEl.className = 'alert alert-error';
-        alertEl.textContent = err.message || 'Error submitting project enquiry. Please reach out via WhatsApp.';
-        alertEl.style.display = 'block';
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Project Enquiry';
+      const formTitle = document.getElementById('formTitle');
+      const OPTIONS = {
+        'Training': [
+          'Playwright Automation Testing',
+          'Selenium WebDriver with Java',
+          'Manual Software Testing & QA',
+          'Full Stack Engineering',
+          'Not sure — please guide me'
+        ],
+        'Software Project': [
+          'Custom Web Application',
+          'Workflow Automation / Tool',
+          'E-Commerce & Billing Solutions',
+          'QA & Automated Test Suite',
+          'Codebase Refactoring & Maintenance'
+        ]
+      };
+      function applyType() {
+        const type = typeSelect.value;
+        interestSelect.innerHTML = OPTIONS[type]
+          .map(v => '<option value="' + v + '">' + v + '</option>').join('');
+        const isTraining = type === 'Training';
+        interestLabel.innerHTML = (isTraining ? 'Course' : 'Project Type') + ' <span class="required">*</span>';
+        budgetGroup.style.display = isTraining ? 'none' : '';
+        budgetSelect.disabled = isTraining;
+        companyLabel.textContent = isTraining ? 'Company / College (optional)' : 'Company / Organization (optional)';
+        formTitle.textContent = isTraining ? 'Training Enquiry' : 'Start a Software Project';
+        submitBtn.textContent = isTraining ? 'Send Training Enquiry' : 'Submit Project Enquiry';
       }
-    });
+      const wanted = new URLSearchParams(window.location.search).get('type');
+      if (wanted === 'project') typeSelect.value = 'Software Project';
+      if (wanted === 'training') typeSelect.value = 'Training';
+      typeSelect.addEventListener('change', applyType);
+      applyType();
+
+      document.getElementById('projectForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const alertEl = document.getElementById('projectAlert');
+        alertEl.className = 'alert';
+        alertEl.style.display = 'none';
+        submitBtn.disabled = true;
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Sending...';
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData.entries());
+        payload.projectType = payload.enquiryType + ': ' + payload.projectType;
+        if (payload.enquiryType === 'Training') payload.budgetRange = 'Not applicable (training enquiry)';
+        try {
+          const res = await fetch('/api/project-enquiries', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (data.success) {
+            alertEl.className = 'alert alert-success';
+            alertEl.innerHTML = '<strong>Enquiry received!</strong> Reference ID: <code>' + data.data.enquiryId + '</code>. Our team will get in touch within 24 hours.';
+            alertEl.style.display = 'block';
+            form.reset();
+            applyType();
+          } else {
+            throw new Error(data.error || 'Failed to submit enquiry');
+          }
+        } catch (err) {
+          alertEl.className = 'alert alert-error';
+          alertEl.textContent = err.message || 'Error submitting enquiry. Please reach out via WhatsApp.';
+          alertEl.style.display = 'block';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
+    })();
   </script>
 </body>
 </html>
