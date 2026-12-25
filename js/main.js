@@ -325,4 +325,45 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   initVerticalSliders();
+
+  // Home courses: one sideways-scroll row with arrows + progress hint.
+  (function initHomeCourseRow() {
+    const row = document.getElementById('hcCourseRow');
+    if (!row) return;
+    const prev = document.getElementById('hcCoursePrev');
+    const next = document.getElementById('hcCourseNext');
+    const progress = document.getElementById('hcCourseProgress');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function step() {
+      const card = row.querySelector('.hc-course');
+      if (!card) return row.clientWidth;
+      const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+      // Desktop: move a full view of cards; mobile: one card at a time.
+      const perView = Math.max(1, Math.round(row.clientWidth / (card.offsetWidth + gap)));
+      return (card.offsetWidth + gap) * perView;
+    }
+
+    function update() {
+      const max = row.scrollWidth - row.clientWidth;
+      if (prev) prev.disabled = row.scrollLeft <= 4;
+      if (next) next.disabled = row.scrollLeft >= max - 4;
+      if (progress) {
+        const pct = row.scrollWidth > 0
+          ? Math.min(100, ((row.scrollLeft + row.clientWidth) / row.scrollWidth) * 100)
+          : 100;
+        progress.style.width = pct + '%';
+      }
+    }
+
+    if (prev) prev.addEventListener('click', () => {
+      row.scrollBy({ left: -step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    if (next) next.addEventListener('click', () => {
+      row.scrollBy({ left: step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
 });

@@ -79,14 +79,18 @@
       </div>
     </section>
 
-    <!-- COURSES: all six, fees visible at a glance -->
+    <!-- COURSES: one sideways-scroll row, See all for the full list -->
     <section class="hc-sec">
       <div class="container">
         <div class="hc-head">
-          <div><h2>Pick your course</h2><p>Online + offline · Mon–Fri · 1 hour/day</p></div>
-          <a class="more" href="training.html#all-courses">All courses →</a>
+          <div><h2>Courses</h2><p>Online + offline · Mon–Fri · 1 hour/day</p></div>
+          <div class="hc-row-nav">
+            <button type="button" class="hc-row-btn" id="hcCoursePrev" aria-label="Previous courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+            <button type="button" class="hc-row-btn" id="hcCourseNext" aria-label="Next courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+            <a class="more" href="training.html#all-courses">See all →</a>
+          </div>
         </div>
-        <div class="hc-courses">
+        <div class="hc-courses" id="hcCourseRow" tabindex="0" role="region" aria-label="Codfis courses — scroll sideways to see more">
           <a class="hc-course viz acc-blue" href="syllabus-full-stack.html">
             <span class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span class="dur">4 months</span></span>
             <h3>Full Stack Development</h3>
@@ -129,10 +133,17 @@
             <span class="fee"><span class="new">₹8,000</span><span class="note">per candidate</span></span>
             <span class="go">View camp <span>→</span></span>
           </a>
+          <a class="hc-course hc-course-all" href="training.html#all-courses">
+            <span class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></span><span class="dur">6 courses</span></span>
+            <h3>See all courses</h3>
+            <span class="flowline">Fees · duration · syllabus · fast-track</span>
+            <span class="go">See all <span>→</span></span>
+          </a>
         </div>
+        <div class="hc-row-progress" aria-hidden="true"><i id="hcCourseProgress"></i></div>
 
         <!-- Why Codfis: one strip, no cards -->
-        <div class="hc-why" style="margin-top:1rem">
+        <div class="hc-why" style="margin-top:.85rem">
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg><span>Online + Offline<small>Anywhere or in class</small></span></div>
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Mon–Fri · 1 hr/day<small>Sat &amp; Sun holiday</small></span></div>
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg><span>Fast-track 1-to-1<small>2 hrs/day · fee +20%</small></span></div>
