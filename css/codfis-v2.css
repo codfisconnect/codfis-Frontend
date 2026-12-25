@@ -1965,3 +1965,22 @@ html, body { background-color: var(--bg); color: var(--text); }
 [data-theme] .mobile-drawer { background: #ffffff; }
 .mobile-drawer a.btn-primary { color: #ffffff; }
 .mobile-drawer a.btn-secondary { color: var(--text); }
+
+/* Courses, fees, business examples (P1 update) */
+.fee-old{text-decoration:line-through;color:var(--text-dim);font-weight:600}
+.fee-new{color:var(--accent);font-weight:800;font-size:1.05em}
+.fee-line{margin-top:.6rem;font-size:.95rem}
+.mode-line{font-size:.85rem;color:var(--text-muted);margin-top:.25rem}
+.highlight-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.5rem}
+@media(min-width:640px){.highlight-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.highlight-grid{grid-template-columns:repeat(4,1fr)}}
+.highlight-card{background:var(--surface-card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;display:flex;flex-direction:column;gap:.45rem}
+.highlight-card h3{font-size:1.02rem;line-height:1.35}
+.highlight-card p{font-size:.9rem;color:var(--text-muted);flex:1}
+.highlight-card .btn{margin-top:.6rem;text-align:center}
+.example-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.5rem}
+@media(min-width:640px){.example-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.example-grid{grid-template-columns:repeat(3,1fr)}}
+.example-card{background:var(--surface-card);border:1px solid var(--border);border-radius:14px;padding:1.1rem}
+.example-card h3{font-size:1rem;margin-bottom:.4rem}
+.example-card p{font-size:.92rem;color:var(--text-muted)}
