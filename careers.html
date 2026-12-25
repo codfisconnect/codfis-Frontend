@@ -588,6 +588,18 @@
       }
     }
 
+    // Fetch with a hard timeout so a cold/slow backend can never leave
+    // "Loading positions..." on screen forever.
+    async function fetchWithTimeout(url, timeoutMs = 10000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function loadJobs() {
       const loadingEl = document.getElementById('jobLoading');
       const listEl = document.getElementById('jobList');
@@ -608,7 +620,7 @@
         let res = null;
 
         try {
-          res = await fetch(`/api/jobs?${params.toString()}`);
+          res = await fetchWithTimeout(`/api/jobs?${params.toString()}`);
           if (res.ok) {
             data = await res.json();
           }
@@ -618,7 +630,7 @@
 
         // Production Vercel static fallback if /api/jobs is unavailable
         if (!data || !data.success) {
-          const fallbackRes = await fetch('/api/jobs.json');
+          const fallbackRes = await fetchWithTimeout('/api/jobs.json');
           if (fallbackRes.ok) {
             data = await fallbackRes.json();
           }
@@ -665,8 +677,9 @@
         emptyEl.style.display = 'block';
         emptyEl.innerHTML = `
           <h3 style="font-size: 1.2rem; margin-bottom: 0.35rem;">Unable to load current job openings.</h3>
-          <p style="margin: 0.35rem 0 1rem; color: var(--text-muted); font-size: 0.92rem;">Please check your network connection or try refreshing the job listings.</p>
+          <p style="margin: 0.35rem 0 1rem; color: var(--text-muted); font-size: 0.92rem;">Please try again, or reach our team directly — email <a href="mailto:HR@codfis.com">HR@codfis.com</a> or WhatsApp <a href="https://wa.me/919884770747" target="_blank" rel="noopener">+91 98847 70747</a>.</p>
           <button onclick="loadJobs()" class="btn btn-primary btn-sm">↻ Retry Loading Jobs</button>
+          <a href="https://wa.me/919884770747?text=Hi%20Codfis,%20I%20would%20like%20to%20enquire%20about%20current%20job%20openings." target="_blank" rel="noopener" class="btn btn-outline btn-sm">💬 WhatsApp Enquiry</a>
         `;
       }
     }

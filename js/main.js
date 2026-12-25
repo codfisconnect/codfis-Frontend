@@ -344,8 +344,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     sliderContainers.forEach(container => {
       const slides = container.querySelectorAll('.v-slide');
-      const prevBtn = container.querySelector('.v-slider-btn.prev');
-      const nextBtn = container.querySelector('.v-slider-btn.next');
+      const prevBtn = container.querySelector('.v-slider-btn.prev, .v-btn-prev');
+      const nextBtn = container.querySelector('.v-slider-btn.next, .v-btn-next');
       const indicatorsContainer = container.querySelector('.v-slider-indicators');
       let currentIndex = 0;
 
@@ -402,6 +402,11 @@ document.addEventListener('DOMContentLoaded', () => {
           goToSlide(currentIndex + 1);
         });
       }
+
+      // Show the first slide immediately (slides are hidden until .active,
+      // so without this the slider renders blank).
+      const initialIndex = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+      goToSlide(initialIndex >= 0 ? initialIndex : 0);
 
       // Touch gesture support on mobile
       let touchStartY = 0;

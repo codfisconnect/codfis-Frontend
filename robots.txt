@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /api/admin
 Disallow: /uploads/
 
-Sitemap: https://codfis.com/sitemap.xml
+Sitemap: https://www.codfis.com/sitemap.xml

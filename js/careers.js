@@ -51,6 +51,18 @@ async function logClientAppEvent(applicationId, eventType, metadata = null) {
   }
 }
 
+// Fetch with a hard timeout so a cold/slow backend can never leave
+// "Loading positions..." on screen forever.
+async function fetchWithTimeout(url, timeoutMs = 10000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // Load and filter jobs from backend
 async function loadJobs() {
   const loadingEl = document.getElementById('jobLoading');
@@ -82,7 +94,7 @@ async function loadJobs() {
     if (postedDate !== 'All') params.append('postedDate', postedDate);
     params.append('sort', sort);
 
-    const res = await fetch(`/api/jobs?${params.toString()}`);
+    const res = await fetchWithTimeout(`/api/jobs?${params.toString()}`);
     const data = await res.json();
 
     if (loadingEl) loadingEl.style.display = 'none';
@@ -98,7 +110,7 @@ async function loadJobs() {
     }
   } catch (err) {
     console.error('Error loading jobs:', err);
-    if (loadingEl) loadingEl.textContent = 'Failed to load open positions. Please try refreshing.';
+    if (loadingEl) loadingEl.innerHTML = 'Failed to load open positions. Please try refreshing, or email <a href="mailto:HR@codfis.com">HR@codfis.com</a> / WhatsApp <a href="https://wa.me/919884770747" target="_blank" rel="noopener">+91 98847 70747</a>.';
   }
 }
 

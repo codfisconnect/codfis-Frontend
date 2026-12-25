@@ -74,50 +74,61 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* Home hero is a dark photo in both themes: keep dark overlays and
+   light headline text in light mode too, otherwise the headline is
+   black-on-black over the photo. */
 [data-theme="light"] .hero-home {
-  background-color: #F8F9FA;
+  background-color: #090909;
 }
 
 [data-theme="light"] .hero-overlay-horizontal {
   background: radial-gradient(
     ellipse at 24% 54%,
-    rgba(248, 249, 250, 0.35) 0%,
-    rgba(248, 249, 250, 0.16) 42%,
-    rgba(248, 249, 250, 0.04) 68%,
-    transparent 82%
+    rgba(9, 9, 9, 0.72) 0%,
+    rgba(9, 9, 9, 0.45) 42%,
+    rgba(9, 9, 9, 0.12) 68%,
+    transparent 85%
   );
 }
 
 [data-theme="light"] .hero-overlay-bottom {
   background: linear-gradient(
     to bottom,
-    transparent 90%,
-    rgba(248, 249, 250, 0.12) 97%,
-    #F8F9FA 100%
+    transparent 80%,
+    rgba(9, 9, 9, 0.45) 94%,
+    #090909 100%
   );
 }
 
 [data-theme="light"] .hero-home h1 {
-  color: #090909;
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95), 0 2px 12px rgba(255, 255, 255, 0.7);
+  color: #F5F5F5;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
 [data-theme="light"] .hero-home .text-highlight {
-  color: #996F00;
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9), 0 0 16px rgba(217, 163, 0, 0.2);
+  color: #F5C400;
+  text-shadow: 0 0 24px rgba(245, 196, 0, 0.35);
 }
 
 @media (max-width: 768px) {
   [data-theme="light"] .hero-home {
-    background-color: #F8F9FA;
+    background-color: #090909;
   }
   [data-theme="light"] .hero-overlay-horizontal {
     background: radial-gradient(
       ellipse at 35% 50%,
-      rgba(248, 249, 250, 0.38) 0%,
-      rgba(248, 249, 250, 0.18) 48%,
-      rgba(248, 249, 250, 0.04) 75%,
-      transparent 88%
+      rgba(9, 9, 9, 0.78) 0%,
+      rgba(9, 9, 9, 0.50) 48%,
+      rgba(9, 9, 9, 0.15) 75%,
+      transparent 90%
+    );
+  }
+  [data-theme="light"] .hero-overlay-bottom {
+    background: linear-gradient(
+      to bottom,
+      transparent 75%,
+      rgba(9, 9, 9, 0.5) 92%,
+      #090909 100%
     );
   }
   [data-theme="light"] .hero-headline-wrap {
@@ -496,7 +507,8 @@ p {
   align-items: center;
 }
 
-.v-slides-wrapper {
+.v-slides-wrapper,
+.v-slider-wrapper {
   position: relative;
   flex: 1;
   min-height: 540px;
@@ -529,6 +541,60 @@ p {
   position: relative;
 }
 
+.v-slide.active {
+  display: block;
+}
+
+.v-slide-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  width: 100%;
+}
+
+.v-slide-num {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.v-slide-title {
+  margin-bottom: 0.75rem;
+}
+
+.v-slide-desc {
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.v-slide-deliverables {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 1.5rem;
+}
+
+.v-slide-cta {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .v-slide-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
 .v-slide-content {
   display: flex;
   flex-direction: column;
@@ -554,7 +620,11 @@ p {
 .v-slide-visual svg {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+}
+
+.v-slide-content .badge {
+  align-self: flex-start;
 }
 
 .v-slider-nav {
@@ -565,9 +635,11 @@ p {
 }
 
 .v-slider-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  white-space: nowrap;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
@@ -667,7 +739,8 @@ p {
     flex-direction: column;
     min-height: auto;
   }
-  .v-slides-wrapper {
+  .v-slides-wrapper,
+  .v-slider-wrapper {
     min-height: auto;
     width: 100%;
   }
