@@ -8,4 +8,7 @@ router.post('/contact', enquiryController.submitContact);
 // Public project enquiry form
 router.post('/project-enquiries', enquiryController.submitProjectEnquiry);
 
+// Public internship application form
+router.post('/internship-applications', enquiryController.submitInternshipApplication);
+
 module.exports = router;

@@ -28,6 +28,7 @@ router.get('/resumes/:id/download', adminController.downloadResume);
 
 // Trainer applications
 router.get('/trainer-applications', adminController.getAllTrainerApplications);
+router.get('/internship-applications', adminController.getAllInternshipApplications);
 router.patch('/trainer-applications/:id/status', adminController.updateTrainerStatus);
 
 // Contacts
