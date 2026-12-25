@@ -437,6 +437,47 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(frame);
   }
 
+  // Home hero slideshow: two actual Codfis photos crossfading every ~4s.
+  // Pauses on hover/touch/focus; reduced-motion keeps the first photo static
+  // (dots still let the visitor switch manually).
+  (function initHeroSlideshow() {
+    const box = document.querySelector('[data-hero-slideshow]');
+    if (!box) return;
+    const slides = Array.from(box.querySelectorAll('.hc-hero-slide'));
+    const dots = Array.from(box.querySelectorAll('.hc-hero-dots button'));
+    if (slides.length < 2) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0, hold = 0, resumeAt = 0, visible = true, timer = null;
+    function show(next) {
+      index = (next + slides.length) % slides.length;
+      box.dataset.slide = index;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
+      dots.forEach((d, i) => {
+        d.classList.toggle('is-active', i === index);
+        d.setAttribute('aria-current', i === index ? 'true' : 'false');
+      });
+    }
+    function restart() {
+      if (timer) clearInterval(timer);
+      if (reduceMotion) return;
+      timer = setInterval(() => {
+        if (hold === 0 && visible && !document.hidden && performance.now() >= resumeAt) show(index + 1);
+      }, 4000);
+    }
+    dots.forEach((d, i) => d.addEventListener('click', () => { show(i); resumeAt = performance.now() + 4000; restart(); }));
+    box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold++; });
+    box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hold = Math.max(0, hold - 1); resumeAt = performance.now() + 1500; } });
+    box.addEventListener('touchstart', () => { hold++; }, { passive: true });
+    box.addEventListener('touchend', () => { hold = Math.max(0, hold - 1); resumeAt = performance.now() + 3000; }, { passive: true });
+    box.addEventListener('focusin', () => { hold++; });
+    box.addEventListener('focusout', () => { hold = Math.max(0, hold - 1); resumeAt = performance.now() + 1500; });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(box);
+    }
+    show(0);
+    restart();
+  })();
+
   initAutoRow(document.getElementById('hcCourseRow'), {
     prev: document.getElementById('hcCoursePrev'),
     next: document.getElementById('hcCourseNext'),
