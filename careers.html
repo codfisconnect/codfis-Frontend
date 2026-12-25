@@ -192,7 +192,7 @@
   <header class="header">
     <div class="container nav-container">
       <a href="index.html" class="brand-logo">
-        <img src="images/Codfis-logo-latest.png" alt="Codfis Technologies">
+        <img src="images/Codfis-logo-dark.png" alt="Codfis Technologies">
       </a>
 
       <nav class="nav-links">
@@ -205,11 +205,7 @@
       </nav>
 
       <div class="nav-cta-group">
-        <button id="themeToggleBtn" class="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
-          <span class="theme-icon">🌙</span>
-        </button>
         <a href="#trainer-section" class="btn btn-secondary btn-sm">Become a Trainer</a>
-        <a href="admin.html" class="btn btn-secondary btn-sm">Admin</a>
         <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
       </div>
     </div>
@@ -224,7 +220,6 @@
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
     <a href="#trainer-section" class="btn btn-secondary" style="margin-top: 1rem;">Become a Trainer</a>
-    <a href="admin.html" class="btn btn-secondary">Admin Login</a>
   </div>
 
   <main>
@@ -238,6 +233,7 @@
         </p>
         <div style="margin-top: 1.75rem; display: flex; gap: 1rem; flex-wrap: wrap;">
           <a href="#open-positions" class="btn btn-primary btn-lg">View Open Positions</a>
+          <a href="#internship" class="btn btn-secondary btn-lg">Apply for Internship</a>
           <a href="#trainer-section" class="btn btn-secondary btn-lg">Become a Trainer</a>
         </div>
       </div>
@@ -272,6 +268,70 @@
           <h3 style="font-size: 1.25rem;">No current openings matching your criteria.</h3>
           <p style="margin: 0.5rem 0 1.25rem; color: var(--text-muted); font-size: 0.95rem;">Please check back soon or submit your profile via our trainer application below.</p>
           <a href="#trainer-section" class="btn btn-outline btn-sm">Explore Trainer Opportunities ↓</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- INTERNSHIP -->
+    <section class="section" id="internship" style="scroll-margin-top: 80px;">
+      <div class="container" style="max-width: 800px;">
+        <div class="card" style="padding: 2.25rem 2rem;">
+          <div class="section-tag" style="margin-bottom: 0.5rem;">Internship Program</div>
+          <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem;">Apply for Internship</h2>
+          <div class="viz acc-blue"><div class="diagram"><div class="flow"><div class="flow-node"><span class="fn-num">01</span><div class="fn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3z"/></svg></div><h3>Apply</h3><p>Fill this short form</p></div><div class="flow-node"><span class="fn-num">02</span><div class="fn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div><h3>We review by email</h3><p>Your application reaches our team</p></div><div class="flow-node"><span class="fn-num">03</span><div class="fn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg></div><h3>Reply</h3><p>We reply to you</p></div></div></div></div>
+          <div id="internshipAlert" class="alert" style="display:none; margin-bottom:1rem;"></div>
+          <form id="internshipForm" novalidate>
+            <div class="form-group">
+              <label for="internName">Full Name <span class="required">*</span></label>
+              <input type="text" id="internName" name="name" class="form-control" placeholder="Your full name" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="internEmail">Email <span class="required">*</span></label>
+              <input type="email" id="internEmail" name="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="internPhone">Phone / WhatsApp Number <span class="required">*</span></label>
+              <input type="tel" id="internPhone" name="phone" class="form-control" placeholder="+91 ..." required autocomplete="tel">
+            </div>
+            <div class="form-group">
+              <label for="internExperience">Total Years of Experience <span class="required">*</span></label>
+              <select id="internExperience" name="experienceYears" class="form-select" required>
+                <option value="">Select experience</option>
+                <option>Fresher (0 years)</option>
+                <option>Less than 1 year</option>
+                <option>1 year</option>
+                <option>2 years</option>
+                <option>3 years</option>
+                <option>4 years</option>
+                <option>5+ years</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="internStream">Which stream are you looking for? <span class="required">*</span></label>
+              <select id="internStream" name="stream" class="form-select" required>
+                <option value="">Select stream</option>
+                <option>Full Stack Development</option>
+                <option>Software Testing / Automation</option>
+                <option>AWS &amp; DevOps</option>
+                <option>CCNA / Networking / Cybersecurity — Foundation</option>
+                <option>Programming</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="internStatus">Current Status / Education (optional)</label>
+              <input type="text" id="internStatus" name="currentStatus" class="form-control" placeholder="e.g. Final-year B.E. student, 2026 graduate">
+            </div>
+            <div class="form-group">
+              <label for="internMessage">Message (optional)</label>
+              <textarea id="internMessage" name="message" class="form-control" rows="3" placeholder="Anything you want to tell us"></textarea>
+            </div>
+            <button type="submit" id="internshipSubmitBtn" class="btn btn-primary btn-lg" style="width:100%;">Submit Internship Application</button>
+            <p style="font-size:0.85rem; color:var(--text-dim); margin-top:0.75rem; text-align:center;">
+              Prefer email? Write to <a href="mailto:HR@codfis.com">HR@codfis.com</a>.
+            </p>
+          </form>
         </div>
       </div>
     </section>
@@ -524,47 +584,50 @@
   <footer class="footer">
     <div class="container footer-compact-grid">
       <div class="footer-brand-side">
-        <a href="index.html" class="brand-logo" style="margin-bottom: 0.75rem;" aria-label="Codfis Technologies Home">
-          <img src="images/Codfis-logo-latest.png" alt="Codfis Technologies" class="logo-dark-theme" width="160" height="64">
-          <img src="images/Codfis-logo-dark.png" alt="Codfis Technologies" class="logo-light-theme" width="160" height="64">
+        <a href="index.html" class="brand-logo" aria-label="Codfis Technologies Home">
+          <img src="images/Codfis-logo-dark.png" alt="Codfis Technologies" width="160" height="64">
         </a>
-        <p class="footer-tagline">
-          Engineering custom software and training modern technology professionals in Chennai, India.
-        </p>
+        <p class="footer-tagline">Software development and software training in Chennai, India.</p>
       </div>
-
       <div class="footer-links-side">
         <div class="footer-link-group">
-          <h5>Services</h5>
+          <h5>Training</h5>
           <ul>
-            <li><a href="software-development.html">Software Development</a></li>
-            <li><a href="training.html">Software Training</a></li>
-            <li><a href="training-tracks.html">Browse Tracks</a></li>
+            <li><a href="syllabus-full-stack.html">Full Stack Development</a></li>
+            <li><a href="training-tracks.html">Software Testing &amp; Automation</a></li>
+            <li><a href="course-aws-devops.html">AWS &amp; DevOps</a></li>
+            <li><a href="course-ccna-networking-cybersecurity.html">CCNA / Networking / Cybersecurity — Foundation</a></li>
+            <li><a href="course-programming-languages.html">Programming Languages</a></li>
+            <li><a href="course-school-summer-camp.html">School Summer Camp</a></li>
+            <li><a href="training.html">All Courses</a></li>
           </ul>
         </div>
-
         <div class="footer-link-group">
           <h5>Company</h5>
           <ul>
-            <li><a href="about.html">About Us</a></li>
+            <li><a href="software-development.html">Software Development</a></li>
+            <li><a href="about.html">About Codfis</a></li>
             <li><a href="careers.html">Careers</a></li>
+            <li><a href="careers.html#internship">Apply for Internship</a></li>
             <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
           </ul>
         </div>
-
         <div class="footer-link-group">
-          <h5>Direct Contact</h5>
+          <h5>Contact</h5>
           <ul>
-            <li><a href="https://wa.me/919884770747" target="_blank" rel="noopener" class="text-accent">WhatsApp: +91 98847 70747</a></li>
+            <li><a href="tel:+919884770747">Call: +91 98847 70747</a></li>
+            <li><a href="https://wa.me/919884770747" target="_blank" rel="noopener">WhatsApp: +91 98847 70747</a></li>
             <li><a href="mailto:HR@codfis.com">HR@codfis.com</a></li>
+            <li>Royapettah, Chennai, India</li>
           </ul>
         </div>
       </div>
     </div>
-
     <div class="container footer-bottom">
-      <div>© 2026 Codfis Technologies. All rights reserved.</div>
-      <div>Careers & Recruitment Platform</div>
+      <div>&copy; 2026 Codfis Technologies. All rights reserved.</div>
+      <div>Software Development &amp; Training &bull; Chennai, India</div>
     </div>
   </footer>
 
@@ -1063,6 +1126,74 @@
 
     // Init
     loadJobs();
+  </script>
+
+  <script>
+    // Internship application: posts to /api/internship-applications, which
+    // saves the application and emails it to the Codfis team when email is
+    // configured on the backend. If that endpoint is not deployed yet
+    // (404), falls back to the existing /api/project-enquiries endpoint so
+    // the application is still saved and visible in the admin panel.
+    (function () {
+      const form = document.getElementById('internshipForm');
+      if (!form) return;
+      const alertEl = document.getElementById('internshipAlert');
+      const btn = document.getElementById('internshipSubmitBtn');
+      function showAlert(type, msg) {
+        alertEl.className = 'alert alert-' + type;
+        alertEl.textContent = msg;
+        alertEl.style.display = 'block';
+      }
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertEl.style.display = 'none';
+        const data = Object.fromEntries(new FormData(form).entries());
+        if (!data.name || !data.email || !data.phone || !data.experienceYears || !data.stream) {
+          showAlert('error', 'Please fill name, email, phone, experience and stream.');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+          showAlert('error', 'Please provide a valid email address.');
+          return;
+        }
+        btn.disabled = true;
+        const original = btn.textContent;
+        btn.textContent = 'Submitting...';
+        try {
+          let res = await fetch('/api/internship-applications', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          if (res.status === 404) {
+            res = await fetch('/api/project-enquiries', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name: data.name, email: data.email, phone: data.phone,
+                projectType: 'Internship Application: ' + data.stream,
+                budgetRange: 'Not applicable (internship application)',
+                requirement: 'Internship application. Stream: ' + data.stream +
+                  '. Total years of experience: ' + data.experienceYears +
+                  (data.currentStatus ? '. Current status/education: ' + data.currentStatus : '') +
+                  (data.message ? '. Message: ' + data.message : '')
+              })
+            });
+          }
+          const result = await res.json().catch(() => ({}));
+          if (!res.ok || result.success === false) {
+            throw new Error(result.error || 'Unable to submit. Please try again, or email HR@codfis.com.');
+          }
+          form.reset();
+          showAlert('success', 'Thank you! Your internship application has been received. Our team will review it and reply to your email.');
+        } catch (err) {
+          showAlert('error', err.message || 'Unable to submit. Please try again, or email HR@codfis.com.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = original;
+        }
+      });
+    })();
   </script>
 </body>
 </html>

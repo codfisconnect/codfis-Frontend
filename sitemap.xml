@@ -55,4 +55,18 @@
     <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://www.codfis.com/privacy.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.codfis.com/terms.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url><loc>https://www.codfis.com/course-aws-devops.html</loc></url>
+  <url><loc>https://www.codfis.com/course-ccna-networking-cybersecurity.html</loc></url>
+  <url><loc>https://www.codfis.com/course-programming-languages.html</loc></url>
+  <url><loc>https://www.codfis.com/course-school-summer-camp.html</loc></url>
 </urlset>

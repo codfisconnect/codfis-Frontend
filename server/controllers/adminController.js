@@ -461,3 +461,12 @@ exports.updateProjectStatus = async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 };
+
+exports.getAllInternshipApplications = async (req, res) => {
+  try {
+    const apps = await query('SELECT * FROM internship_applications ORDER BY id DESC');
+    res.json({ success: true, data: apps });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+};

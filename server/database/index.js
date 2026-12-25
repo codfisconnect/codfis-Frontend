@@ -307,6 +307,25 @@ async function initPgSchema() {
     )
   `);
 
+
+  // 11. Internship Applications
+  await run(`
+    CREATE TABLE IF NOT EXISTS internship_applications (
+      id SERIAL PRIMARY KEY,
+      "applicationId" VARCHAR(100) UNIQUE NOT NULL,
+      name VARCHAR(255) NOT NULL,
+      email VARCHAR(255) NOT NULL,
+      phone VARCHAR(100) NOT NULL,
+      "experienceYears" VARCHAR(100) NOT NULL,
+      stream VARCHAR(255) NOT NULL,
+      "currentStatus" VARCHAR(255),
+      message TEXT,
+      "emailSent" INTEGER DEFAULT 0,
+      status VARCHAR(100) DEFAULT 'New',
+      "createdAt" TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+
   // Safe PostgreSQL migrations for case-sensitivity tolerance
   try {
     await run('ALTER TABLE project_enquiries ADD COLUMN IF NOT EXISTS projecttype VARCHAR(255)');
@@ -511,6 +530,24 @@ async function initSqliteSchema() {
       budgetRange TEXT,
       timeline TEXT,
       requirement TEXT NOT NULL,
+      status TEXT DEFAULT 'New',
+      createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+
+
+  await run(`
+    CREATE TABLE IF NOT EXISTS internship_applications (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      applicationId TEXT UNIQUE NOT NULL,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT NOT NULL,
+      experienceYears TEXT NOT NULL,
+      stream TEXT NOT NULL,
+      currentStatus TEXT,
+      message TEXT,
+      emailSent INTEGER DEFAULT 0,
       status TEXT DEFAULT 'New',
       createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
     )
