@@ -326,44 +326,125 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initVerticalSliders();
 
-  // Home courses: one sideways-scroll row with arrows + progress hint.
-  (function initHomeCourseRow() {
-    const row = document.getElementById('hcCourseRow');
+  // Home auto-scroll rows (courses + business): move by themselves in a
+  // seamless loop; pause on hover/touch/focus/drag, resume after ~3s idle.
+  // Manual swipe, mouse-drag, arrows and card clicks all still work.
+  function initAutoRow(row, opts) {
     if (!row) return;
-    const prev = document.getElementById('hcCoursePrev');
-    const next = document.getElementById('hcCourseNext');
-    const progress = document.getElementById('hcCourseProgress');
+    opts = opts || {};
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const originals = Array.from(row.children);
+    if (!originals.length) return;
+    // Duplicate the set once for a seamless loop.
+    originals.forEach(el => {
+      const clone = el.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('a,button,[tabindex]').forEach(n => n.setAttribute('tabindex', '-1'));
+      if (clone.tagName === 'A') clone.setAttribute('tabindex', '-1');
+      row.appendChild(clone);
+    });
+    let setWidth = 0;
+    function measure() {
+      const first = row.children[0];
+      const cloneStart = row.children[originals.length];
+      setWidth = cloneStart && first ? cloneStart.offsetLeft - first.offsetLeft : row.scrollWidth / 2;
+    }
+    measure();
+    window.addEventListener('resize', measure);
+
+    let hold = 0;            // >0 while hover/touch/focus/drag is active
+    let resumeAt = 0;        // timestamp when auto-scroll may resume
+    let visible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(row);
+    }
+    const idle = () => { resumeAt = performance.now() + 3000; };
+    row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold++; });
+    row.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hold = Math.max(0, hold - 1); idle(); } });
+    row.addEventListener('focusin', () => { hold++; });
+    row.addEventListener('focusout', () => { hold = Math.max(0, hold - 1); idle(); });
+    row.addEventListener('wheel', idle, { passive: true });
+    row.addEventListener('touchstart', () => { hold++; }, { passive: true });
+    row.addEventListener('touchend', () => { hold = Math.max(0, hold - 1); idle(); }, { passive: true });
+
+    // Mouse drag-to-scroll (touch uses native swipe). Suppress the click
+    // that follows a real drag so cards don't open accidentally.
+    let dragX = null, dragScroll = 0, dragged = false;
+    row.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse') return;
+      dragX = e.clientX; dragScroll = row.scrollLeft; dragged = false; hold++;
+    });
+    row.addEventListener('pointermove', e => {
+      if (dragX === null) return;
+      const dx = e.clientX - dragX;
+      if (Math.abs(dx) > 6) dragged = true;
+      if (dragged) row.scrollLeft = dragScroll - dx;
+    });
+    function endDrag() {
+      if (dragX === null) return;
+      dragX = null; hold = Math.max(0, hold - 1); idle();
+    }
+    row.addEventListener('pointerup', endDrag);
+    row.addEventListener('pointercancel', endDrag);
+    row.addEventListener('click', e => {
+      if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+    }, true);
 
     function step() {
-      const card = row.querySelector('.hc-course');
+      const card = originals[0];
       if (!card) return row.clientWidth;
       const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
-      // Desktop: move a full view of cards; mobile: one card at a time.
       const perView = Math.max(1, Math.round(row.clientWidth / (card.offsetWidth + gap)));
       return (card.offsetWidth + gap) * perView;
     }
+    if (opts.prev) opts.prev.addEventListener('click', () => {
+      idle(); row.scrollBy({ left: -step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    if (opts.next) opts.next.addEventListener('click', () => {
+      idle(); row.scrollBy({ left: step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
 
-    function update() {
-      const max = row.scrollWidth - row.clientWidth;
-      if (prev) prev.disabled = row.scrollLeft <= 4;
-      if (next) next.disabled = row.scrollLeft >= max - 4;
-      if (progress) {
-        const pct = row.scrollWidth > 0
-          ? Math.min(100, ((row.scrollLeft + row.clientWidth) / row.scrollWidth) * 100)
-          : 100;
-        progress.style.width = pct + '%';
+    const speed = opts.speed || 0.55; // px per 60fps frame
+    // Track position fractionally: scrollLeft itself rounds to whole px,
+    // so adding <1px/frame directly would never move.
+    let pos = row.scrollLeft;
+    let expected = null;
+    row.addEventListener('scroll', () => {
+      if (expected === null || Math.abs(row.scrollLeft - expected) > 2) pos = row.scrollLeft;
+    }, { passive: true });
+    let last = performance.now();
+    function frame(now) {
+      const dt = Math.min(50, now - last); last = now;
+      if (setWidth > 0) {
+        const auto = !reduceMotion && visible && !document.hidden && hold === 0 && now >= resumeAt;
+        if (auto) {
+          pos += speed * (dt / 16.7);
+          if (pos >= setWidth) pos -= setWidth;
+          else if (pos < 0) pos += setWidth;
+          if (Math.abs(row.scrollLeft - pos) > 0.5) { expected = pos; row.scrollLeft = pos; }
+        } else {
+          // Manual control (swipe/drag/arrows): follow the row, wrap seamlessly.
+          pos = row.scrollLeft;
+          if (pos >= setWidth) { pos -= setWidth; expected = pos; row.scrollLeft = pos; }
+          else if (pos < 0) { pos += setWidth; expected = pos; row.scrollLeft = pos; }
+        }
+        if (opts.progress) {
+          opts.progress.style.width = Math.min(100, ((pos + row.clientWidth) / (setWidth + row.clientWidth)) * 100) + '%';
+        }
       }
+      requestAnimationFrame(frame);
     }
+    requestAnimationFrame(frame);
+  }
 
-    if (prev) prev.addEventListener('click', () => {
-      row.scrollBy({ left: -step(), behavior: reduceMotion ? 'auto' : 'smooth' });
-    });
-    if (next) next.addEventListener('click', () => {
-      row.scrollBy({ left: step(), behavior: reduceMotion ? 'auto' : 'smooth' });
-    });
-    row.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  })();
+  initAutoRow(document.getElementById('hcCourseRow'), {
+    prev: document.getElementById('hcCoursePrev'),
+    next: document.getElementById('hcCourseNext'),
+    progress: document.getElementById('hcCourseProgress'),
+    speed: 0.55
+  });
+  initAutoRow(document.getElementById('hcBizRow'), {
+    progress: document.getElementById('hcBizProgress'),
+    speed: 0.45
+  });
 });
