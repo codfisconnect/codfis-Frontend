@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Codfis Technologies — Professional Software Development & Technology Training</title>
-  <meta name="description" content="Custom software engineering and hands-on technology training built around real business needs. Chennai, India.">
+  <title>Codfis Technologies Chennai — Software Development & Software Training</title>
+  <meta name="description" content="Codfis Technologies, Chennai: custom software development for businesses and practical software training in Playwright, Selenium, Manual Testing and Full Stack Engineering.">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
@@ -12,158 +12,24 @@
   <link rel="canonical" href="https://www.codfis.com/">
   <link rel="stylesheet" href="css/codfis-v2.css">
   <style>
-    /* Clean Image-Led Hero (No large content card) */
-    .hero-home {
-      position: relative;
-      min-height: 72vh;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      background-color: var(--bg);
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-bg-container {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      overflow: hidden;
-    }
-    .hero-bg-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center right;
-      transform: scale(1.02);
-      animation: heroImageEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes heroImageEntrance {
-      from {
-        opacity: 0.2;
-        transform: scale(1.06);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-    /* Restrained, localized gradient confined to the text area without full-image fog */
-    .hero-overlay-horizontal {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: radial-gradient(
-        ellipse at 24% 54%,
-        rgba(9, 9, 9, 0.72) 0%,
-        rgba(9, 9, 9, 0.45) 42%,
-        rgba(9, 9, 9, 0.12) 68%,
-        transparent 85%
-      );
-      pointer-events: none;
-    }
-    .hero-overlay-bottom {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: linear-gradient(
-        to bottom,
-        transparent 80%,
-        rgba(9, 9, 9, 0.45) 94%,
-        #090909 100%
-      );
-      pointer-events: none;
-    }
-    .hero-headline-wrap {
-      position: relative;
-      z-index: 3;
-      max-width: 680px;
-      padding: 5rem 0 4rem;
-      animation: heroTextEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes heroTextEntrance {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .hero-home h1 {
-      font-size: clamp(2.35rem, 4.6vw, 3.8rem);
-      line-height: 1.15;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin: 0;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.9);
-    }
-    .hero-home .text-highlight {
-      color: var(--accent);
-      text-shadow: 0 0 24px rgba(245, 196, 0, 0.35);
-    }
-    @media (max-width: 1024px) {
-      .hero-home {
-        min-height: 62vh;
-      }
-      .hero-headline-wrap {
-        max-width: 580px;
-        padding: 4rem 0 3rem;
-      }
-    }
-    @media (max-width: 768px) {
-      .hero-home {
-        min-height: 52vh;
-        padding-top: 1.5rem;
-        padding-bottom: 2rem;
-      }
-      .hero-bg-img {
-        object-position: 70% center;
-      }
-      .hero-overlay-horizontal {
-        background: radial-gradient(
-          ellipse at 35% 50%,
-          rgba(9, 9, 9, 0.78) 0%,
-          rgba(9, 9, 9, 0.50) 48%,
-          rgba(9, 9, 9, 0.15) 75%,
-          transparent 90%
-        );
-      }
-      .hero-overlay-bottom {
-        background: linear-gradient(
-          to bottom,
-          transparent 75%,
-          rgba(9, 9, 9, 0.5) 92%,
-          #090909 100%
-        );
-      }
-      .hero-headline-wrap {
-        max-width: 100%;
-        margin: 0;
-        padding: 2.25rem 0.5rem 1.75rem;
-        background: none !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        border: none !important;
-        box-shadow: none !important;
-      }
-      .hero-home h1 {
-        font-size: clamp(1.75rem, 6.2vw, 2.2rem);
-        line-height: 1.2;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.95);
-      }
-    }
-    @media (max-width: 430px) {
-      .hero-home {
-        min-height: 48vh;
-      }
-      .hero-home h1 {
-        font-size: clamp(1.65rem, 5.8vw, 1.95rem);
-      }
-    }
-    @media (max-width: 360px) {
-      .hero-home h1 {
-        font-size: 1.55rem;
-      }
+    /* Compact Muse-style hero: clear first screen, no empty space */
+    .hero-home { background: var(--bg); border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2.5rem; align-items: center; padding: 3rem 0 2.75rem; }
+    .hero-home h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.12; margin: 0 0 1rem; }
+    .hero-home .text-highlight { color: var(--accent); }
+    .hero-sub { font-size: 1.05rem; line-height: 1.6; max-width: 560px; }
+    .hero-ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .hero-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.25rem; }
+    .hero-chip { font-size: 0.82rem; font-weight: 600; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 0.8rem; }
+    .hero-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-img { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); }
+    .hero-img img { width: 100%; height: 100%; max-height: 380px; object-fit: cover; display: block; }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.75rem 0 1.5rem; }
+      .hero-home h1 { font-size: 1.85rem; }
+      .hero-sub { font-size: 0.98rem; }
+      .hero-ctas .btn { flex: 1; min-height: 48px; }
+      .hero-img img { max-height: 190px; }
     }
 
     /* Pillars Grid - Compact Side by Side on Mobile */
@@ -268,7 +134,7 @@
   <header class="header">
     <div class="container nav-container">
       <a href="index.html" class="brand-logo" aria-label="Codfis Technologies Home">
-        <img src="images/Codfis-logo-latest.png" alt="Codfis Technologies">
+        <img src="images/Codfis-logo-dark.png" alt="Codfis Technologies">
       </a>
 
       <nav class="nav-links">
@@ -281,9 +147,7 @@
       </nav>
 
       <div class="nav-cta-group">
-        <button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">☀️</button>
         <a href="contact.html?type=project" class="btn btn-primary btn-sm">Start a Project</a>
-        <a href="admin.html" class="btn btn-secondary btn-sm" title="Admin Portal">Admin</a>
         <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
       </div>
     </div>
@@ -298,24 +162,32 @@
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
     <a href="contact.html?type=project" class="btn btn-primary">Start a Project</a>
-    <a href="admin.html" class="btn btn-secondary">Admin Login</a>
   </div>
 
   <main>
     <!-- 1. HOMEPAGE HERO -->
     <section class="hero-home">
-      <div class="hero-bg-container">
-        <picture>
-          <source srcset="images/hero/codfis-office-hero.webp" type="image/webp">
-          <img src="images/hero/codfis-office-hero.jpg" alt="Modern Codfis Technologies engineering workspace" class="hero-bg-img" loading="eager" width="1024" height="682">
-        </picture>
-        <div class="hero-overlay-horizontal"></div>
-        <div class="hero-overlay-bottom"></div>
-      </div>
-
-      <div class="container" style="position: relative; z-index: 3;">
-        <div class="hero-headline-wrap">
-          <h1>Build software that <span class="text-highlight">works for your business.</span></h1>
+      <div class="container hero-grid">
+        <div>
+          <div class="section-tag">Software Development &amp; Training &middot; Chennai</div>
+          <h1>Software development and <span class="text-highlight">software training</span> in Chennai.</h1>
+          <p class="hero-sub">Codfis Technologies builds software for businesses and trains students in practical, job-ready technology skills — taught by working engineers.</p>
+          <div class="hero-ctas">
+            <a href="training.html" class="btn btn-primary btn-lg">Explore Training</a>
+            <a href="contact.html?type=project" class="btn btn-secondary btn-lg">Start a Project</a>
+          </div>
+          <div class="hero-chips">
+            <a class="hero-chip" href="syllabus-playwright.html">Playwright</a>
+            <a class="hero-chip" href="syllabus-selenium.html">Selenium with Java</a>
+            <a class="hero-chip" href="syllabus-manual-testing.html">Manual Testing</a>
+            <a class="hero-chip" href="syllabus-full-stack.html">Full Stack Engineering</a>
+          </div>
+        </div>
+        <div class="hero-img">
+          <picture>
+            <source srcset="images/hero/codfis-office-hero.webp" type="image/webp">
+            <img src="images/hero/codfis-office-hero.jpg" alt="Codfis Technologies engineering workspace in Chennai" loading="eager" width="1024" height="682">
+          </picture>
         </div>
       </div>
     </section>
@@ -474,37 +346,37 @@
           <div class="process-track">
             <div class="process-node-card active">
               <div class="process-node-circle">01</div>
-              <h4>Discovery</h4>
+              <h3>Discovery</h3>
               <p>Clarify requirements, constraints, and success KPIs.</p>
             </div>
             <div class="process-node-card">
               <div class="process-node-circle">02</div>
-              <h4>Planning</h4>
+              <h3>Planning</h3>
               <p>Architecture, database modeling, and interface wireframes.</p>
             </div>
             <div class="process-node-card">
               <div class="process-node-circle">03</div>
-              <h4>Design</h4>
+              <h3>Design</h3>
               <p>Interactive prototypes and design tokens.</p>
             </div>
             <div class="process-node-card">
               <div class="process-node-circle">04</div>
-              <h4>Development</h4>
+              <h3>Development</h3>
               <p>Clean, modular code written in agile sprints.</p>
             </div>
             <div class="process-node-card">
               <div class="process-node-circle">05</div>
-              <h4>Testing</h4>
+              <h3>Testing</h3>
               <p>Automated Playwright regression suites &amp; security QA.</p>
             </div>
             <div class="process-node-card">
               <div class="process-node-circle">06</div>
-              <h4>Delivery</h4>
+              <h3>Delivery</h3>
               <p>Production deployment, DNS, and cloud setup.</p>
             </div>
             <div class="process-node-card">
               <div class="process-node-circle">07</div>
-              <h4>Support</h4>
+              <h3>Support</h3>
               <p>Performance monitoring and continuous upgrades.</p>
             </div>
           </div>
@@ -536,7 +408,7 @@
             <div class="carousel-card">
               <div>
                 <div class="badge badge-yellow" style="margin-bottom: 0.75rem;">Test Automation</div>
-                <h4>Playwright Test Automation</h4>
+                <h3>Playwright Test Automation</h3>
                 <p style="margin: 0.75rem 0; font-size: 0.9rem;">Modern web testing, Page Object Model design, API mocking, and CI/CD pipelines.</p>
                 <div style="font-size: 0.85rem; color: var(--text-dim);">3 Months • 1 hr/day</div>
               </div>
@@ -550,7 +422,7 @@
             <div class="carousel-card">
               <div>
                 <div class="badge badge-yellow" style="margin-bottom: 0.75rem;">Enterprise Standard</div>
-                <h4>Selenium WebDriver with Java</h4>
+                <h3>Selenium WebDriver with Java</h3>
                 <p style="margin: 0.75rem 0; font-size: 0.9rem;">Core Java, TestNG framework architecture, Maven, and Cucumber BDD integration.</p>
                 <div style="font-size: 0.85rem; color: var(--text-dim);">3 Months • 1 hr/day</div>
               </div>
@@ -564,7 +436,7 @@
             <div class="carousel-card">
               <div>
                 <div class="badge badge-yellow" style="margin-bottom: 0.75rem;">Software Testing</div>
-                <h4>Manual Software Testing</h4>
+                <h3>Manual Software Testing</h3>
                 <p style="margin: 0.75rem 0; font-size: 0.9rem;">SDLC, STLC, test case design, bug lifecycle, JIRA management, and SQL verification.</p>
                 <div style="font-size: 0.85rem; color: var(--text-dim);">3 Months • Practical Scenarios</div>
               </div>
@@ -578,7 +450,7 @@
             <div class="carousel-card">
               <div>
                 <div class="badge badge-yellow" style="margin-bottom: 0.75rem;">Full Stack</div>
-                <h4>Full Stack Engineering</h4>
+                <h3>Full Stack Engineering</h3>
                 <p style="margin: 0.75rem 0; font-size: 0.9rem;">Master Node.js, Express, React, TypeScript, and relational SQL database modeling.</p>
                 <div style="font-size: 0.85rem; color: var(--text-dim);">12 Weeks • Project Driven</div>
               </div>
@@ -590,6 +462,7 @@
           </div>
         </div>
       </div>
+    </section>
     <!-- 5. FINAL COMPACT CALL TO ACTION -->
     <section class="section" style="padding: 3.5rem 0;">
       <div class="container" style="text-align: center;">
@@ -607,52 +480,46 @@
 
   <!-- 7. COMPACT FOOTER -->
   <footer class="footer">
-    <div class="container footer-grid">
-      <div class="footer-col">
-        <a href="index.html" class="brand-logo" style="margin-bottom: 0.75rem;" aria-label="Codfis Technologies Home">
-          <img src="images/Codfis-logo-latest.png" alt="Codfis Technologies" class="logo-dark-theme" width="160" height="64">
-          <img src="images/Codfis-logo-dark.png" alt="Codfis Technologies" class="logo-light-theme" width="160" height="64">
+    <div class="container footer-compact-grid">
+      <div class="footer-brand-side">
+        <a href="index.html" class="brand-logo" aria-label="Codfis Technologies Home">
+          <img src="images/Codfis-logo-dark.png" alt="Codfis Technologies" width="160" height="64">
         </a>
-        <p style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 1rem;">
-          Engineering custom software and training modern technology professionals. Headquartered in Chennai, India.
-        </p>
-        <div style="font-size: 0.85rem; color: var(--text-dim);">
-          <a href="https://wa.me/919884770747" target="_blank" rel="noopener" style="color: var(--accent);">WhatsApp: +91 98847 70747</a> • HR@codfis.com
+        <p class="footer-tagline">Software development and software training in Chennai, India.</p>
+      </div>
+      <div class="footer-links-side">
+        <div class="footer-link-group">
+          <h5>Training</h5>
+          <ul>
+            <li><a href="syllabus-playwright.html">Playwright Automation</a></li>
+            <li><a href="syllabus-selenium.html">Selenium with Java</a></li>
+            <li><a href="syllabus-manual-testing.html">Manual Software Testing</a></li>
+            <li><a href="syllabus-full-stack.html">Full Stack Engineering</a></li>
+            <li><a href="training-tracks.html">All Training Tracks</a></li>
+          </ul>
+        </div>
+        <div class="footer-link-group">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="software-development.html">Software Development</a></li>
+            <li><a href="about.html">About Codfis</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+          </ul>
+        </div>
+        <div class="footer-link-group">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+919884770747">Call: +91 98847 70747</a></li>
+            <li><a href="https://wa.me/919884770747" target="_blank" rel="noopener">WhatsApp: +91 98847 70747</a></li>
+            <li><a href="mailto:HR@codfis.com">HR@codfis.com</a></li>
+            <li>Royapettah, Chennai, India</li>
+          </ul>
         </div>
       </div>
-
-      <div class="footer-col">
-        <h4>Software Development</h4>
-        <ul class="footer-links">
-          <li><a href="software-development.html">Custom Software</a></li>
-          <li><a href="software-development.html#services">Web Applications</a></li>
-          <li><a href="software-development.html#services">Workflow Automation</a></li>
-          <li><a href="contact.html?type=project">Project Enquiry</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Software Training</h4>
-        <ul class="footer-links">
-          <li><a href="syllabus-playwright.html">Playwright Automation</a></li>
-          <li><a href="syllabus-selenium.html">Selenium with Java</a></li>
-          <li><a href="syllabus-full-stack.html">Full Stack Engineering</a></li>
-          <li><a href="training-tracks.html">Browse All Tracks</a></li>
-          <li><a href="careers.html#trainer-section">Become a Trainer</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Company</h4>
-        <ul class="footer-links">
-          <li><a href="about.html">About Codfis</a></li>
-          <li><a href="careers.html">Careers</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-          <li><a href="admin.html">Admin Portal</a></li>
-        </ul>
-      </div>
     </div>
-
     <div class="container footer-bottom">
       <div>&copy; 2026 Codfis Technologies. All rights reserved.</div>
       <div>Software Development &amp; Training &bull; Chennai, India</div>
