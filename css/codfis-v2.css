@@ -74,50 +74,61 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* Home hero is a dark photo in both themes: keep dark overlays and
+   light headline text in light mode too, otherwise the headline is
+   black-on-black over the photo. */
 [data-theme="light"] .hero-home {
-  background-color: #F8F9FA;
+  background-color: #090909;
 }
 
 [data-theme="light"] .hero-overlay-horizontal {
   background: radial-gradient(
     ellipse at 24% 54%,
-    rgba(248, 249, 250, 0.35) 0%,
-    rgba(248, 249, 250, 0.16) 42%,
-    rgba(248, 249, 250, 0.04) 68%,
-    transparent 82%
+    rgba(9, 9, 9, 0.72) 0%,
+    rgba(9, 9, 9, 0.45) 42%,
+    rgba(9, 9, 9, 0.12) 68%,
+    transparent 85%
   );
 }
 
 [data-theme="light"] .hero-overlay-bottom {
   background: linear-gradient(
     to bottom,
-    transparent 90%,
-    rgba(248, 249, 250, 0.12) 97%,
-    #F8F9FA 100%
+    transparent 80%,
+    rgba(9, 9, 9, 0.45) 94%,
+    #090909 100%
   );
 }
 
 [data-theme="light"] .hero-home h1 {
-  color: #090909;
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95), 0 2px 12px rgba(255, 255, 255, 0.7);
+  color: #F5F5F5;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
 [data-theme="light"] .hero-home .text-highlight {
-  color: #996F00;
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9), 0 0 16px rgba(217, 163, 0, 0.2);
+  color: #F5C400;
+  text-shadow: 0 0 24px rgba(245, 196, 0, 0.35);
 }
 
 @media (max-width: 768px) {
   [data-theme="light"] .hero-home {
-    background-color: #F8F9FA;
+    background-color: #090909;
   }
   [data-theme="light"] .hero-overlay-horizontal {
     background: radial-gradient(
       ellipse at 35% 50%,
-      rgba(248, 249, 250, 0.38) 0%,
-      rgba(248, 249, 250, 0.18) 48%,
-      rgba(248, 249, 250, 0.04) 75%,
-      transparent 88%
+      rgba(9, 9, 9, 0.78) 0%,
+      rgba(9, 9, 9, 0.50) 48%,
+      rgba(9, 9, 9, 0.15) 75%,
+      transparent 90%
+    );
+  }
+  [data-theme="light"] .hero-overlay-bottom {
+    background: linear-gradient(
+      to bottom,
+      transparent 75%,
+      rgba(9, 9, 9, 0.5) 92%,
+      #090909 100%
     );
   }
   [data-theme="light"] .hero-headline-wrap {
